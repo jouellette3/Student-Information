@@ -32,14 +32,18 @@ class StudentForm(forms.Form):
     student_name = forms.CharField(
         label='Student Name',
         max_length=100,
-        widget=forms.TextInput()
+        widget=forms.TextInput(),
+        required = True,
+        error_messages = {'required': 'Student name can not be left blank!'}
     )
 
     #User inputs student id
     student_id = forms.CharField(
         label="Student ID",
         max_length = 20,
-        widget = forms.TextInput()
+        widget = forms.TextInput(),
+        required = True,
+        error_messages = {'required': 'Student ID can not be left blank! Enter a four digit ID.'}
     )
 
     #User chooses student's major

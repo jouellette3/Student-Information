@@ -16,17 +16,23 @@ def student_list(request):
 
     return render(request, 'students/student_list.html', {'students': students})
 
-#Creates a form for student
+# Creates a form for student
 def student_form(request):
     if request.method == 'POST':
         form = StudentForm(request.POST)
 
         if form.is_valid():
-            return render(request, 'students/student_form.html',{
-                'form': form,
-                'submitted': True
+
+            # Collects submitted values from a user
+            student_data = form.cleaned_data
+
+            # Passes values to the results page
+            return render(request, 'students/results.html', {
+                'student_data': student_data
             })
+
     else:
         form = StudentForm()
-    
+
+    # Displays form and any validation errors
     return render(request, 'students/student_form.html', {'form': form})
