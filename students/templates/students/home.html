@@ -7,8 +7,14 @@
     <body>
         <h1>Find students information here</h1>
 
-        <p>This website helps teachers find student information.</p>
+        <p>This website helps teachers find and enter student information.</p>
 
         <a href="{% url 'student_list' %}">View Current Students</a>
+
+        <!-- Adds students information form to home page -->
+        <br><br>
+        <a href="{% url 'student_form' %}">
+            Complete Student Information Form
+        </a>
     </body>
 </html>
